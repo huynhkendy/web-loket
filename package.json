@@ -1,0 +1,17 @@
+{
+  "name": "locket-gold-portal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@payos/node": "^1.0.10",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nodemailer": "^7.0.12",
+    "qrcode": "^1.5.4",
+    "sqlite3": "^5.1.7"
+  }
+}

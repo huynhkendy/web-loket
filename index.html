@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locket Gold Portal — Tổng quan & Đặt đơn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #f7f8f5; color: #1f2937; font-family: system-ui, -apple-system, sans-serif; }
+    .card { background: #ffffff; border: 1px solid #e8ebe4; border-radius: 20px; box-shadow: 0 10px 35px rgba(15, 23, 42, 0.045); }
+    .pill-amber { background: #fef3c7; color: #b45309; }
+    .pill-green { background: #dcfce7; color: #15803d; }
+    .tab-btn.active { background: #fef3c7; color: #92400e; border-color: #f59e0b; font-weight: 700; }
+    body.embed #site-header { display: none; }
+    .cursor-glow {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      left: 0;
+      top: 0;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.16) 0%, rgba(245, 158, 11, 0.08) 35%, transparent 72%);
+      filter: blur(2px);
+      transition: opacity .25s ease;
+      will-change: transform;
+    }
+    @media (pointer: coarse) {
+      .cursor-glow { display: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+  <!-- Topbar -->
+  <header id="site-header" class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#e8ebe4]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-400 text-zinc-950 font-extrabold flex items-center justify-center">LG</div>
+        <div>
+          <div class="font-bold text-sm leading-tight">Locket Gold Portal</div>
+          <div class="text-[11px] text-amber-700 font-medium">TRUONG NGOC HUYNH • CTV</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <a href="account.html" class="px-3.5 py-2 rounded-xl border border-stone-300 text-stone-700 font-semibold hover:bg-stone-50">Cổng thành viên / Nạp coin</a>
+          <a href="#order-box" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-zinc-950 font-semibold">Đặt đơn ngay</a>
+        </div>
+        <a href="https://zalo.me/0355251774" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 font-semibold">Zalo hỗ trợ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- KPI Row -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div class="card p-4">
+        <div class="text-xs text-stone-500">Bảo mật tài khoản</div>
+        <div class="text-2xl font-extrabold mt-1">No Pass</div>
+        <div class="text-xs text-emerald-700 mt-1">Không cần mật khẩu</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-stone-500">Gói phổ biến</div>
+        <div class="text-2xl font-extrabold mt-1">69.000đ</div>
+        <div class="text-xs text-amber-700 mt-1">Gói 1 Năm • 365 ngày</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-stone-500">Gói dài hạn</div>
+        <div class="text-2xl font-extrabold mt-1">99.000đ</div>
+        <div class="text-xs text-stone-600 mt-1">Vĩnh Viễn • Ưu tiên</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-stone-500">Phương thức mua</div>
+        <div class="text-2xl font-extrabold mt-1">Coin only</div>
+        <div class="text-xs text-stone-600 mt-1">Không thanh toán trực tiếp</div>
+      </div>
+    </section>
+
+    <!-- Dashboard Tabs -->
+    <div class="flex flex-wrap gap-2">
+      <button type="button" onclick="switchTab('overview', this)" class="tab-btn active px-3.5 py-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white">Tổng quan</button>
+      <button type="button" onclick="switchTab('packages', this)" class="tab-btn px-3.5 py-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white">Gói nâng cấp</button>
+      <button type="button" onclick="switchTab('warranty', this)" class="tab-btn px-3.5 py-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white">Bảo hành</button>
+      <button type="button" onclick="switchTab('activity', this)" class="tab-btn px-3.5 py-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white">Trạng thái mẫu</button>
+    </div>
+
+    <!-- Main Grid -->
+    <section class="grid lg:grid-cols-12 gap-5 items-start">
+      <!-- Left -->
+      <div class="lg:col-span-7 space-y-5">
+        <!-- Tab: Overview & Packages -->
+        <div id="panel-overview" class="card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-lg font-extrabold">Chọn gói nâng cấp Locket Gold</h1>
+              <p class="text-xs text-stone-500">Giữ nguyên ảnh & danh sách bạn bè • Đối soát nhanh theo mã đơn</p>
+            </div>
+            <span class="pill-green text-xs font-semibold px-2.5 py-1 rounded-full">Đang hoạt động</span>
+          </div>
+
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-3 text-xs">
+            <div>
+              <b class="text-amber-900">Số dư coin demo</b>
+              <div class="text-[10px] text-stone-500 mt-0.5">Nạp tại account.html → mua gói tại trang này</div>
+            </div>
+            <div class="font-extrabold text-amber-800" id="index-coin-balance">0 coin</div>
+          </div>
+
+          <div class="space-y-3" id="pkg-list">
+            <div class="p-4 rounded-2xl border border-stone-200 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm flex items-center gap-2">
+                  Gói Free 3 Ngày
+                  <span class="pill-amber text-[11px] px-2 py-0.5 rounded-full">Dùng thử</span>
+                </div>
+                <div class="text-xs text-stone-500 mt-0.5">Nhận tư vấn & kiểm tra thiết bị qua Zalo</div>
+              </div>
+              <button type="button" onclick="window.open('https://zalo.me/0355251774','_blank','noopener')" class="px-3.5 py-2 rounded-xl border border-stone-300 text-xs font-semibold hover:bg-stone-50 shrink-0">
+                Nhận test qua Zalo
+              </button>
+            </div>
+
+            <div class="p-4 rounded-2xl border-2 border-amber-400 bg-amber-50/40 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm flex items-center gap-2">
+                  Gói 1 Năm — 69.000đ
+                  <span class="pill-amber text-[11px] px-2 py-0.5 rounded-full">Được chọn nhiều</span>
+                </div>
+                <div class="text-xs text-stone-600 mt-0.5">365 ngày • Đầy đủ tính năng • Bảo hành rõ ràng</div>
+              </div>
+              <div class="flex flex-col gap-2 shrink-0">
+                <button type="button" onclick="selectCoinPkg('Gói 1 Năm', 69000, 69)" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-zinc-950 text-xs font-bold">
+                  Mua 69 coin
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-stone-200 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm">Gói Vĩnh Viễn — 99.000đ</div>
+                <div class="text-xs text-stone-500 mt-0.5">Không giới hạn thời gian • Ưu tiên hỗ trợ</div>
+              </div>
+              <div class="flex flex-col gap-2 shrink-0">
+                <button type="button" onclick="selectCoinPkg('Gói Vĩnh Viễn', 99000, 99)" class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold">
+                  Mua 99 coin
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Warranty -->
+        <div id="panel-warranty" class="card p-5 space-y-3 hidden">
+          <h2 class="font-extrabold text-base">Chính sách bảo hành & FAQ</h2>
+          <div class="grid sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-100">
+              <div class="font-bold mb-1">Có cần đưa mật khẩu không?</div>
+              <div class="text-stone-600">Không. Chỉ cần link/username Locket để đối soát và kích hoạt.</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-100">
+              <div class="font-bold mb-1">Chuyển nhầm nội dung thì sao?</div>
+              <div class="text-stone-600">Chụp bill gửi Zalo/Telegram kèm mã đơn để shop xử lý.</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-100">
+              <div class="font-bold mb-1">Thời gian kích hoạt</div>
+              <div class="text-stone-600">Thường xử lý nhanh sau khi đối soát chuyển khoản thành công.</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-100">
+              <div class="font-bold mb-1">Lưu mã đối soát</div>
+              <div class="text-stone-600">Giữ lại mã dạng LGxxxxxx và số Zalo đã đăng ký để hỗ trợ.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Sample Activity -->
+        <div id="panel-activity" class="card p-5 space-y-3 hidden">
+          <div class="flex items-center justify-between">
+            <h2 class="font-extrabold text-base">Trạng thái xử lý mẫu</h2>
+            <span class="text-[11px] text-stone-500">Minh họa (không hiển thị dữ liệu nội bộ)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead>
+                <tr class="border-b border-stone-200 text-stone-500">
+                  <th class="py-2 pr-3">Mã đơn</th>
+                  <th class="py-2 pr-3">Gói</th>
+                  <th class="py-2">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-100">
+                <tr>
+                  <td class="py-2.5 pr-3 font-mono font-semibold">LG842190</td>
+                  <td class="py-2.5 pr-3">Gói 1 Năm</td>
+                  <td class="py-2.5"><span class="pill-green px-2 py-0.5 rounded-full font-semibold">Đã kích hoạt</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-mono font-semibold">LG842215</td>
+                  <td class="py-2.5 pr-3">Gói Vĩnh Viễn</td>
+                  <td class="py-2.5"><span class="pill-amber px-2 py-0.5 rounded-full font-semibold">Chờ đối soát</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Coin purchase info -->
+      <div id="order-box" class="lg:col-span-5 space-y-5">
+        <form id="order-form" class="card p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-extrabold text-base">Thông tin mua gói bằng coin</h2>
+            <span id="pkg-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Gói 1 Năm • 69 coin</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Link hoặc username Locket</label>
+            <input id="locket-input" required placeholder="https://locket.cam/username hoặc username" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">Zalo / SĐT nhận báo</label>
+              <input id="zalo-input" required placeholder="0355xxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">Ghi chú</label>
+              <input id="note-input" placeholder="Tuỳ chọn" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-zinc-950 font-extrabold text-sm">
+            Mua gói bằng coin
+          </button>
+        </form>
+
+        <div class="card p-5 space-y-3.5">
+          <div class="font-bold text-sm">Chỉ mua bằng coin</div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            Nạp coin tại account → chọn gói → nhập Link/Username Locket + Zalo/SĐT → bấm mua bằng coin.
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-stone-500">Số dư coin hiện có</span>
+            <b id="order-coin-balance" class="text-amber-800">0 coin</b>
+          </div>
+          <div id="order-code-pill" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-stone-100 text-center">Mã đơn sẽ tạo sau khi mua</div>
+        </div>
+      </div>
+    </section>
+    <div id="topup-history-card" class="card p-5 space-y-3 mt-5">
+  <div class="flex items-center justify-between gap-2">
+    <div>
+      <h3 class="font-extrabold text-sm">Lịch sử nạp / tạo đơn (máy này)</h3>
+      <p class="text-[11px] text-stone-500">Lưu tạm trên trình duyệt để khách tiện tra lại mã đối soát</p>
+    </div>
+    <button type="button" onclick="clearTopupHistory()" class="text-xs px-2.5 py-1 rounded-lg border border-stone-200 hover:bg-stone-50">Xoá lịch sử</button>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-xs text-left">
+      <thead>
+        <tr class="border-b border-stone-200 text-stone-500">
+          <th class="py-2 pr-3">Mã</th>
+          <th class="py-2 pr-3">Gói / Số tiền</th>
+          <th class="py-2 pr-3">Tài khoản</th>
+          <th class="py-2">Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody id="topup-history-body" class="divide-y divide-stone-100"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  if (new URLSearchParams(window.location.search).get("embed") === "1") {
+    document.body.classList.add("embed");
+  }
+
+  (() => {
+    const glow = document.getElementById("cursor-glow");
+    if (!glow || window.matchMedia("(pointer: coarse)").matches) return;
+
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let currentX = targetX;
+    let currentY = targetY;
+    let frameId = 0;
+
+    function animateGlow() {
+      currentX += (targetX - currentX) * 0.14;
+      currentY += (targetY - currentY) * 0.14;
+      glow.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
+      frameId = requestAnimationFrame(animateGlow);
+    }
+
+    window.addEventListener("pointermove", (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      glow.style.opacity = "1";
+      if (!frameId) animateGlow();
+    }, { passive: true });
+
+    document.addEventListener("mouseleave", () => {
+      glow.style.opacity = "0";
+    });
+  })();
+
+  const TOPUP_KEY = "lg_topup_history_v1";
+  const COIN_KEY = "lg_demo_coin_balance_v1";
+  const COIN_HISTORY_KEY = "lg_demo_coin_history_v1";
+
+  function saveTopupRecord(item) {
+    const list = JSON.parse(localStorage.getItem(TOPUP_KEY) || "[]");
+    const idx = list.findIndex((x) => x.code === item.code);
+    if (idx >= 0) list[idx] = { ...list[idx], ...item };
+    else list.unshift(item);
+    localStorage.setItem(TOPUP_KEY, JSON.stringify(list.slice(0, 20)));
+    renderTopupHistory();
+  }
+
+  function updateTopupStatus(code, status) {
+    if (!code || code === "LG000000") return;
+    const list = JSON.parse(localStorage.getItem(TOPUP_KEY) || "[]");
+    const next = list.map((x) => (x.code === code ? { ...x, status } : x));
+    localStorage.setItem(TOPUP_KEY, JSON.stringify(next));
+    renderTopupHistory();
+  }
+
+  function clearTopupHistory() {
+    localStorage.removeItem(TOPUP_KEY);
+    renderTopupHistory();
+  }
+
+  function renderTopupHistory() {
+    const tbody = document.getElementById("topup-history-body");
+    if (!tbody) return;
+    const list = JSON.parse(localStorage.getItem(TOPUP_KEY) || "[]");
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="4" class="py-3 text-stone-400">Chưa có giao dịch nào được tạo.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map((x) => `
+      <tr>
+        <td class="py-2 pr-3 font-mono font-semibold">${x.code}</td>
+        <td class="py-2 pr-3">${x.pkg} • ${Number(x.amount || 0).toLocaleString("vi-VN")}đ</td>
+        <td class="py-2 pr-3 truncate max-w-[160px]">${x.locket || "-"}</td>
+        <td class="py-2 font-semibold ${x.status === "Đã báo CK" ? "text-emerald-700" : "text-amber-700"}">${x.status}</td>
+      </tr>
+    `).join("");
+  }
+
+  function getCoinBalance() {
+    const value = Number(localStorage.getItem(COIN_KEY) || "0");
+    return Number.isFinite(value) && value >= 0 ? value : 0;
+  }
+
+  function refreshIndexCoinBalance() {
+    const el = document.getElementById("index-coin-balance");
+    if (el) el.textContent = `${getCoinBalance().toLocaleString("vi-VN")} coin`;
+    const orderEl = document.getElementById("order-coin-balance");
+    if (orderEl) orderEl.textContent = `${getCoinBalance().toLocaleString("vi-VN")} coin`;
+  }
+
+  function addSharedCoinHistory(type, detail, coins) {
+    let history = [];
+    try {
+      history = JSON.parse(localStorage.getItem(COIN_HISTORY_KEY) || "[]");
+    } catch (_) {}
+    history.unshift({
+      type,
+      detail,
+      coins,
+      time: new Date().toLocaleString("vi-VN")
+    });
+    localStorage.setItem(COIN_HISTORY_KEY, JSON.stringify(history.slice(0, 20)));
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    renderTopupHistory();
+    refreshIndexCoinBalance();
+    try {
+      const response = await fetch("/api/coin/balance");
+      if (response.ok) {
+        const data = await response.json();
+        localStorage.setItem(COIN_KEY, String(data.coins || 0));
+        refreshIndexCoinBalance();
+      }
+    } catch (_) {}
+  });
+  function syncIndexState(event) {
+    if (!event || event.key === COIN_KEY) refreshIndexCoinBalance();
+    if (!event || event.key === TOPUP_KEY) renderTopupHistory();
+  }
+
+  window.addEventListener("storage", syncIndexState);
+</script>
+
+  </main>
+
+  <!-- Floating Zalo / Telegram -->
+  <div class="fixed right-4 bottom-4 z-50 flex flex-col gap-2">
+    <a id="lg-zalo-btn" href="https://zalo.me/0355251774" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full bg-[#0068ff] text-white text-xs font-bold shadow-lg">Chat Zalo hỗ trợ</a>
+    <a id="lg-tele-btn" href="https://t.me/tnhuynh07" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full bg-[#229ED9] text-white text-xs font-bold shadow-lg">Telegram CTV</a>
+  </div>
+
+  <script>
+    const LG_ZALO_URL = "https://zalo.me/0355251774";
+    const LG_TELE_URL = "https://t.me/tnhuynh07";
+    const BANK_ID = "MB";
+    const ACCOUNT_NO = "330000772007";
+
+    // Thay token moi sau khi /revoke tren @BotFather (khuyen nghi chuyen sang backend/serverless)
+    const TG_BOT_TOKEN = "";
+    const TG_CHAT_ID = "";
+
+    let currentPkg = { name: "Gói 1 Năm", price: 69000, coins: 69 };
+    let currentOrder = { code: "LG000000", locket: "", zalo: "", note: "" };
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      const overview = document.getElementById("panel-overview");
+      const warranty = document.getElementById("panel-warranty");
+      const activity = document.getElementById("panel-activity");
+
+      overview.classList.toggle("hidden", !(tab === "overview" || tab === "packages"));
+      warranty.classList.toggle("hidden", tab !== "warranty");
+      activity.classList.toggle("hidden", tab !== "activity");
+
+      if (tab === "packages") {
+        overview.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function selectCoinPkg(name, price, coins) {
+      currentPkg = { name, price, coins };
+      document.getElementById("pkg-badge").textContent = `${name} • ${coins} coin`;
+      document.getElementById("order-form").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    async function buyWithCoin(name, priceVnd, priceCoins) {
+      const locket = document.getElementById("locket-input").value.trim();
+      const zalo = document.getElementById("zalo-input").value.trim();
+      const note = document.getElementById("note-input").value.trim();
+
+      if (!locket || !zalo) {
+        alert("Nhập Link/Username Locket và Zalo/SĐT trước khi mua bằng coin.");
+        document.getElementById("order-form").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      if (!confirm(`Xác nhận mua ${name} với ${priceCoins} coin?`)) return;
+      try {
+        const authResponse = await fetch("/api/auth/me");
+        if (!authResponse.ok) {
+          window.location.href = "account.html";
+          return;
+        }
+        const response = await fetch("/api/orders/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ packageName: name, locket, zalo, note })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Không tạo được đơn.");
+        localStorage.setItem(COIN_KEY, String(data.coins));
+        addSharedCoinHistory("Mua gói từ index", name, -priceCoins);
+        saveTopupRecord({ code: data.code, pkg: name, amount: priceVnd, locket, zalo, note, status: "Đang xử lý", payment: "coin" });
+        refreshIndexCoinBalance();
+        lgSyncOrderCode(data.code);
+        document.getElementById("pkg-badge").textContent = `${name} • ${priceCoins} coin`;
+        alert(`Đã tạo đơn ${data.code} bằng ${priceCoins} coin.`);
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    function lgSyncOrderCode(code) {
+      currentOrder.code = code;
+      document.getElementById("order-code-pill").textContent = code;
+    }
+
+    function lgCopy(text, btn) {
+      if (!text) return;
+      const done = () => {
+        const old = btn.textContent;
+        btn.textContent = "Đã copy";
+        setTimeout(() => { btn.textContent = old; }, 1500);
+      };
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+
+    async function sendTelegram(msg) {
+      if (!TG_BOT_TOKEN || !TG_CHAT_ID) return;
+      try {
+        await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: TG_CHAT_ID, text: msg })
+        });
+      } catch (_) {}
+    }
+
+    document.getElementById("order-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      buyWithCoin(currentPkg.name, currentPkg.price, currentPkg.coins);
+    });
+
+  </script>
+</body>
+</html>
